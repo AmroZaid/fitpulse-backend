@@ -4,6 +4,7 @@ const pool = require('./config/database');
 const authRoutes = require('./routes/auth.routes');
 const workoutRoutes = require('./routes/workout.routes');
 const liftRoutes = require('./routes/lift.routes');
+const aiChatRoutes = require('./routes/aiChat.routes');
 
 const app = express();
 app.use(cors());
@@ -29,6 +30,6 @@ app.use('/api/v1/auth', authRoutes);
 // Phase 2 routes
 app.use('/api/v1/workouts', workoutRoutes);
 app.use('/api/v1/lifts', liftRoutes);
-// app.use('/api/v1/ai-chats', aiChatRoutes);
+app.use('/api/v1/ai-chats', aiChatRoutes);
 
 module.exports = app;
